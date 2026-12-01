@@ -6,7 +6,15 @@ int main() {
     char grade;
     string status;
 
-    cout << "Enter your subject mark: ";
+    do {
+		cout << "Enter your subject status (Pass/Fail): ";
+		cin >> status;
+		if ((status != "Pass") && (status != "Fail")) {
+			cout << "\nInvalid Status.";
+		}
+	} while ((status != "Pass") && (status != "Fail"));
+	
+	cout << "Enter your subject mark: ";
 	cin >> mark;
 	
 	if (((cin.fail()) || (mark < 0))|| (mark > 100)){
